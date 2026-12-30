@@ -45,8 +45,11 @@ public class CategoriesController
     @GetMapping("/{id}")
     public Category getById(@PathVariable int id)
     {
+        Category category = categoryService.getById(id);
+        if (category == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         // get the category by id
-        return categoryService.getById(id);
+        return category;
     }
 
     // the url to return all products in category 1 would look like this
@@ -54,6 +57,8 @@ public class CategoriesController
     @GetMapping("{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
+        if (productService.listByCategoryId(categoryId).isEmpty())
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category Not Found");
         // get a list of product by categoryId
         return productService.listByCategoryId(categoryId);
     }
