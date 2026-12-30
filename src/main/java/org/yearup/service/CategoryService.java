@@ -25,23 +25,27 @@ public class CategoryService
     public Category getById(int categoryId)
     {
         // get category by id
-        return categoryRepository.findById(categoryId).get();
+        return categoryRepository.findById(categoryId).orElse(null);
     }
 
     public Category create(Category category)
     {
         // create a new category
-        return null;
+        return categoryRepository.save(category);
     }
 
     public Category update(int categoryId, Category category)
     {
+        Category updatedCategory = categoryRepository.findById(categoryId).orElseThrow();
+        updatedCategory.setName(category.getName());
+        updatedCategory.setDescription(category.getDescription());
         // update category and return the updated category
-        return null;
+        return categoryRepository.save(updatedCategory);
     }
 
     public void delete(int categoryId)
     {
         // delete category
+        categoryRepository.deleteById(categoryId);
     }
 }
